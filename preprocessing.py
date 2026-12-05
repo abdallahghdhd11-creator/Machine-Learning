@@ -68,6 +68,27 @@ def handle_outliers(df_train, df_val, num_cols):
     # Variables to use: iqr_bounds, df_train_clean, df_val_clean
     df_train_clean = df_train.copy()
     df_val_clean = df_val.copy()
+
+    iqr_bounds = {}
+
+    for col in num_cols:
+        Q1 = df_train_clean[col].quantile(0.25)
+        Q3 = df_train_clean[col].quantile(0.75)
+        IQR = Q3 - Q1
+
+        lower_bound = Q1 - 1.5 * IQR
+        upper_bound = Q3 + 1.5 * IQR
+
+        iqr_bounds[col] = (lower_bound, upper_bound)
+
+        df_train_clean[col] = df_train_clean[col].clip(
+            lower=lower_bound, upper=upper_bound
+        )
+
+        df_val_clean[col] = df_val_clean[col].clip(
+            lower=lower_bound, upper=upper_bound
+        )
+
     return df_train_clean, df_val_clean
 
 
