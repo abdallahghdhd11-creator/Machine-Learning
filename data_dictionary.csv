@@ -1,0 +1,34 @@
+Column,Data Type,Cardinality,Missing Values,Meaning,Unit,Possible Invalid Values,Availability,Role
+IsCanceled,int64,2,0,Whether the booking was canceled,Binary (0 or 1),Values other than 0 or 1,Not available,Classification target
+LeadTime,int64,479,0,Days between booking entry and arrival,Days,Negative values,Available but may change,Numeric
+ArrivalDateYear,int64,3,0,Year of arrival,Year,Years outside the dataset period,Available but may change,Date component
+ArrivalDateMonth,object,12,0,Month of arrival,Month,Invalid month names,Available but may change,Categorical date component
+ArrivalDateWeekNumber,int64,53,0,Week number of arrival,Week number,Values outside 1-53,Available but may change,Date component
+ArrivalDateDayOfMonth,int64,31,0,Day of the month of arrival,Day of month,Invalid day for the month and year,Available but may change,Date component
+StaysInWeekendNights,int64,17,0,Number of weekend nights,Nights,Negative values,Available but may change,Numeric
+StaysInWeekNights,int64,35,0,Number of weekday nights,Nights,Negative values,Available but may change,Numeric
+Adults,int64,14,0,Number of adults,People,Negative values,Available but may change,Numeric
+Children,float64,5,4,Number of children,People,Negative or non-integer values,Available but may change,Numeric
+Babies,int64,5,0,Number of babies,People,Negative values,Available but may change,Numeric
+Meal,object,5,0,Type of meal booked,Category,Unknown meal codes,Available but may change,Categorical
+Country,object,177,488,Country of origin,Country code,Invalid country codes,Not always available,Categorical
+MarketSegment,object,8,0,Market segment,Category,Invalid market segment,Usually available,Categorical
+DistributionChannel,object,5,0,Booking distribution channel,Category,Invalid distribution channel,Usually available,Categorical
+IsRepeatedGuest,int64,2,0,Whether the guest is a repeated guest,Binary (0 or 1),Values other than 0 or 1,Available,Binary categorical
+PreviousCancellations,int64,15,0,Number of previous canceled bookings,Bookings,Negative values,Available,Numeric
+PreviousBookingsNotCanceled,int64,73,0,Number of previous non-canceled bookings,Bookings,Negative values,Available,Numeric
+ReservedRoomType,object,10,0,Room type reserved,Room code,Invalid room codes,Available but may change,Categorical
+AssignedRoomType,object,12,0,Room type assigned,Room code,Invalid room codes,Not guaranteed at booking,Categorical - possible leakage
+BookingChanges,int64,21,0,Number of changes made to the booking,Changes,Negative values,Not available,Numeric - possible leakage
+DepositType,object,3,0,Type of deposit,Category,Invalid deposit categories,Not guaranteed at booking,Categorical - possible leakage
+Agent,object,334,0,Travel agency ID,Agency ID,Invalid agency IDs,Usually available,Agency identifier
+Company,object,353,0,Company ID,Company ID,Invalid company IDs,Usually available,Company identifier
+DaysInWaitingList,int64,128,0,Days on the waiting list before confirmation,Days,Negative values,Not guaranteed at booking,Numeric - possible leakage
+CustomerType,object,4,0,Type of customer booking,Category,Invalid customer types,Usually available,Categorical
+ADR,float64,8879,0,Average daily rate,Currency per night,Negative values need investigation,Not guaranteed at booking,Regression target
+RequiredCarParkingSpaces,int64,5,0,Number of parking spaces required,Parking spaces,Negative values,Available but may change,Numeric
+TotalOfSpecialRequests,int64,6,0,Number of special requests,Requests,Negative values,Available but may change,Numeric
+ReservationStatus,object,3,0,Final reservation status,Category,Invalid reservation status,Not available,Categorical - outcome
+ReservationStatusDate,object,926,0,Date when the last reservation status was set,Date,Invalid date format or date,Not available,Date - outcome
+hotel_source,object,2,0,Hotel that the record comes from,Hotel code,Values other than H1 or H2,Available,Categorical
+record_id,object,119390,0,Unique ID created for each record,Record ID,Missing or duplicate IDs,Created during ingestion,Record identifier
