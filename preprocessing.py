@@ -16,31 +16,25 @@ TEAM_SEED = 2042  # 2026 + Team 16
 # PART 1: INGESTION, SPLIT & ELIGIBILITY (شغل الطالب 1)
 # ==============================================================================
 def load_and_merge_hotels(h1_path, h2_path):
-
-    # Read files
     df_h1 = pd.read_csv(h1_path)
     df_h2 = pd.read_csv(h2_path)
 
-    # Hotel source
     df_h1["hotel_source"] = "H1"
     df_h2["hotel_source"] = "H2"
 
-    # Record IDs
-    h1_ids = []
-
+    
+    list1 = []
     for i in range(len(df_h1)):
-        h1_ids.append("H1_" + str(i))
+        list1.append("H1_" + str(i))
+    df_h1["record_id"] = list1
 
-    df_h1["record_id"] = h1_ids
-
-    h2_ids = []
-
+    
+    list2 = []
     for i in range(len(df_h2)):
-        h2_ids.append("H2_" + str(i))
+        list2.append("H2_" + str(i))
+    df_h2["record_id"] = list2
 
-    df_h2["record_id"] = h2_ids
-
-    # Merge
+    
     df_combined = pd.concat([df_h1, df_h2], ignore_index=True)
 
     return df_combined
