@@ -40,8 +40,21 @@ def load_and_merge_hotels(h1_path, h2_path):
     return df_combined
 
 def split_dev_test(df_combined, seed=SPLIT_SEED):
-    # Variables to use: dev_df, test_df, dev_ids, test_ids
-    dev_df, test_df = pd.DataFrame(), pd.DataFrame()
+    from sklearn.model_selection import train_test_split
+
+    original_columns = df_combined.drop(columns=["hotel_source", "record_id"]).columns.tolist()
+
+    groups = df_combined.groupby(original_columns, dropna=False).ngroup()
+
+    dev_groups, test_groups = train_test_split(
+        groups.drop_duplicates(),
+        test_size=0.2,
+        random_state=seed
+    )
+
+    dev_df = df_combined[groups.isin(dev_groups)].copy()
+    test_df = df_combined[groups.isin(test_groups)].copy()
+
     return dev_df, test_df
 
 
