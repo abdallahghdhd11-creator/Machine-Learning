@@ -59,9 +59,42 @@ def split_dev_test(df_combined, seed=SPLIT_SEED):
 
 
 def get_task_features(task_type):
-    # task_type: 'classification', 'regression', or 'clustering'
-    # Variables to use: num_cols, cat_cols, target_col
-    num_cols, cat_cols, target_col = [], [], None
+    num_cols = [
+        "LeadTime",
+        "ArrivalDateYear",
+        "ArrivalDateWeekNumber",
+        "ArrivalDateDayOfMonth",
+        "StaysInWeekendNights",
+        "StaysInWeekNights",
+        "Adults",
+        "Children",
+        "Babies",
+        "PreviousCancellations",
+        "PreviousBookingsNotCanceled",
+        "RequiredCarParkingSpaces",
+        "TotalOfSpecialRequests"
+    ]
+
+    cat_cols = [
+        "ArrivalDateMonth",
+        "Meal",
+        "MarketSegment",
+        "DistributionChannel",
+        "IsRepeatedGuest",
+        "ReservedRoomType",
+        "CustomerType",
+        "hotel_source"
+    ]
+
+    if task_type == "classification":
+        target_col = "IsCanceled"
+    elif task_type == "regression":
+        target_col = "ADR"
+    elif task_type == "clustering":
+        target_col = None
+    else:
+        raise ValueError("Invalid task type")
+
     return num_cols, cat_cols, target_col
 
 def build_cat_branch(min_freq=0.01):
