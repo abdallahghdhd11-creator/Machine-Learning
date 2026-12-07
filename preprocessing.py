@@ -98,9 +98,23 @@ def get_task_features(task_type):
     return num_cols, cat_cols, target_col
 
 def build_cat_branch(min_freq=0.01):
-    # Variables to use: cat_imputer, cat_encoder, cat_pipeline
-    cat_pipeline = Pipeline(steps=[])
-    return cat_pipeline
+    
+    imputer = SimpleImputer(strategy="most_frequent")
+
+    
+    encoder = OneHotEncoder(
+        min_frequency=min_freq,
+        handle_unknown="infrequent_if_exist"
+    )
+
+    steps = [
+        ("imputer", imputer),
+        ("encoder", encoder)
+    ]
+
+    pipeline = Pipeline(steps=steps)
+
+    return pipeline
 # ==============================================================================
 # PART 2: OUTLIERS, FEATURE ENGINEERING & BRANCHES (شغلك أنت - الطالب 2)
 # ==============================================================================
