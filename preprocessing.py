@@ -238,20 +238,27 @@ def build_num_branch(impute_strategy="median", scale_strategy="standard"):
 # ==============================================================================
 # PART 3: FULL PIPELINE, GRID SEARCH & TRACING (شغل الطالب 3)
 # ==============================================================================
-def build_preprocessor(
-    num_cols,
-    cat_cols,
-    impute_strategy="median",
-    scale_strategy="standard",
-    min_freq=0.01,
-):
+def build_preprocessor(num_cols,cat_cols,impute_strategy="median",scale_strategy="standard",min_freq=0.01):
+
     # Variables to use: preprocessor (ColumnTransformer)
-    preprocessor = ColumnTransformer(transformers=[])
+    obj_cat = build_cat_branch(min_freq)
+    obj_num = build_num_branch(impute_strategy,scale_strategy)
+
+
+    preprocessor = ColumnTransformer(transformers=
+    [("num",obj_num,num_cols),("cat",obj_cat,cat_cols)]
+    , remainder= "drop")
     return preprocessor
 
 
 def run_grid_search(dev_df, task_type, seed=SPLIT_SEED):
     # Variables to use: param_grid, grid_search, cv_results_df, best_params
+    dev_eng = engineer_features(dev_df)
+    num_cols, cat_cols, target_col = get_task_features(task_type)
+    num_cols = num_cols + ["total_nights","previous_cancel_rate","leadtime_nights_interaction","has_special_requests"]
+    cat_cols = cat_cols + ["arrival_season"]
+    preprocessor = build_preprocessor(num_cols, cat_cols)
+
     cv_results_df, best_params = pd.DataFrame(), {}
     return cv_results_df, best_params
 
